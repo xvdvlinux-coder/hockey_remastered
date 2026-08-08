@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Hockey Remastered</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div id="game-container">
+    <canvas id="hockeyCanvas"></canvas>
+
+    <!-- Start Overlay -->
+    <div id="startOverlay" class="overlay">
+      <div class="p2-instruction">
+ 
+      </div>
+      <h1>HOCKEY REMASTERED</h1>
+
+      <!-- Soundtrack Selection Unit -->
+      <div class="soundtrack-container">
+        <input type="file" id="audioInput" accept="audio/*, .mp3" multiple style="display: none;">
+        <button id="selectAudioBtn" class="btn btn-secondary">
+          <span>Music</span> Select Soundtracks (.mp3)
+        </button>
+        <div id="playlistIndicator" class="playlist-indicator">
+          <div class="playlist-header">
+            <span class="playlist-title">PLAYLIST (0 SONGS)</span>
+            <button id="clearAudioBtn" class="clear-btn" style="display: none;">Clear</button>
+          </div>
+          <div id="playlistTracks" class="playlist-tracks">
+            <span class="empty-msg">No songs selected</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="startBtn" class="btn">START GAME</button>
+      <div class="p1-instruction">
+        <h2>PLAYER 1</h2>
+        <p>Control the Bottom Cyan Mallet</p>
+      </div>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div id="gameOverOverlay" class="overlay hidden">
+      <h1 id="winnerText">PLAYER 1 WINS!</h1>
+      <p id="finalScoreText">Final Score: 7 - 5</p>
+      <button id="restartBtn" class="btn">PLAY AGAIN</button>
+    </div>
+  </div>
+
+  <!-- Scripts loaded in dependency order -->
+  <script src="js/config.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/render.js"></script>
+  <!-- Modular Audio Scripts -->
+  <script src="js/audio/sfx.js"></script>
+  <script src="js/audio/playlist.js"></script>
+  <script src="js/audio/player.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

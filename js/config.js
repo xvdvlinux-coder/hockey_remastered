@@ -1,0 +1,4 @@
+const LOGICAL_WIDTH = 400;
+const LOGICAL_HEIGHT = 700;
+const GOAL_WIDTH = 100;
+const TARGET_SCORE = 50;
