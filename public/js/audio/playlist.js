@@ -1,8 +1,7 @@
 // Playlist Management Module (PCM AudioBuffer Storage in RAM)
-window.AudioPlaylist = (function () {
-  let playlist = []; // Stores { name: string, buffer: AudioBuffer } in RAM
+let playlist = []; // Stores { name: string, buffer: AudioBuffer } in RAM
 
-  async function handleFilesToRAM(files, ctx) {
+export async function handleFilesToRAM(files, ctx) {
     if (!files || files.length === 0) return;
 
     const playlistTracks = document.getElementById('playlistTracks');
@@ -31,16 +30,16 @@ window.AudioPlaylist = (function () {
     updateUI();
   }
 
-  function clearRAMPlaylist() {
+export function clearRAMPlaylist() {
     playlist = []; // Releases memory references for garbage collection
     updateUI();
   }
 
-  function getPlaylist() {
+export function getPlaylist() {
     return playlist;
   }
 
-  function updateUI(currentIndex = 0, isPlaying = false) {
+export function updateUI(currentIndex = 0, isPlaying = false) {
     const playlistTracks = document.getElementById('playlistTracks');
     const playlistTitle = document.querySelector('.playlist-title');
     const clearAudioBtn = document.getElementById('clearAudioBtn');
@@ -86,11 +85,3 @@ window.AudioPlaylist = (function () {
     playlistTracks.innerHTML = '';
     playlistTracks.appendChild(ul);
   }
-
-  return {
-    handleFilesToRAM,
-    clearRAMPlaylist,
-    getPlaylist,
-    updateUI
-  };
-})();

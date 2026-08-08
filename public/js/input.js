@@ -1,4 +1,7 @@
-function setupInput(canvas) {
+import { LOGICAL_WIDTH, LOGICAL_HEIGHT } from './config.js';
+import { state, p1, p2 } from './state.js';
+
+export function setupInput(canvas) {
   function resizeCanvas() {
     const windowWidth = window.innerWidth;
     const windowHeight = window.innerHeight;

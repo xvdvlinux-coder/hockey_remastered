@@ -1,4 +1,6 @@
-const state = {
+import { LOGICAL_WIDTH, LOGICAL_HEIGHT } from './config.js';
+
+export const state = {
   gameState: 'START', // 'START', 'PLAYING', 'GAMEOVER'
   scoreP1: 0,
   scoreP2: 0,
@@ -6,7 +8,7 @@ const state = {
   canvasRect: { left: 0, top: 0, width: 0, height: 0 }
 };
 
-const puck = {
+export const puck = {
   x: LOGICAL_WIDTH / 2,
   y: LOGICAL_HEIGHT / 2,
   vx: 0,
@@ -16,7 +18,7 @@ const puck = {
   glow: '#ffffff'
 };
 
-const p1 = {
+export const p1 = {
   id: null,
   x: LOGICAL_WIDTH / 2,
   y: LOGICAL_HEIGHT - 100,
@@ -30,7 +32,7 @@ const p1 = {
   maxY: LOGICAL_HEIGHT - 28
 };
 
-const p2 = {
+export const p2 = {
   id: null,
   x: LOGICAL_WIDTH / 2,
   y: 100,
@@ -44,7 +46,7 @@ const p2 = {
   maxY: LOGICAL_HEIGHT / 2 - 28
 };
 
-function resetPositions(servingPlayer) {
+export function resetPositions(servingPlayer) {
   puck.x = LOGICAL_WIDTH / 2;
   puck.y = LOGICAL_HEIGHT / 2 + (servingPlayer === 1 ? 80 : -80);
   puck.vx = 0;
