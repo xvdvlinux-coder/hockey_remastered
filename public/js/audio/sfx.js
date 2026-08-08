@@ -1,8 +1,7 @@
 // Sound Effects & Web Audio Context Manager
-window.AudioSFX = (function () {
-  let audioCtx = null;
+let audioCtx = null;
 
-  function getAudioContext() {
+export function getAudioContext() {
     if (!audioCtx) {
       const AudioCtxClass = window.AudioContext || window.webkitAudioContext;
       audioCtx = new AudioCtxClass();
@@ -13,7 +12,7 @@ window.AudioSFX = (function () {
     return audioCtx;
   }
 
-  function playHit(volume = 1) {
+export function playHit(volume = 1) {
     const ctx = getAudioContext();
     if (!ctx) return;
     const osc = ctx.createOscillator();
@@ -29,7 +28,7 @@ window.AudioSFX = (function () {
     osc.stop(ctx.currentTime + 0.08);
   }
 
-  function playGoal() {
+export function playGoal() {
     const ctx = getAudioContext();
     if (!ctx) return;
     const osc = ctx.createOscillator();
@@ -44,10 +43,3 @@ window.AudioSFX = (function () {
     osc.start();
     osc.stop(ctx.currentTime + 0.3);
   }
-
-  return {
-    getAudioContext,
-    playHit,
-    playGoal
-  };
-})();

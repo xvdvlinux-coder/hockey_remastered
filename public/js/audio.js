@@ -1,27 +1,31 @@
+import { getAudioContext, playHit, playGoal } from './audio/sfx.js';
+import { handleFilesToRAM, clearRAMPlaylist, getPlaylist, updateUI } from './audio/playlist.js';
+import { startPlaylist, playTrackFromRAM, playNext, stopCurrentTrack, resetState, getIsPlaying, getCurrentIndex } from './audio/player.js';
+
 // Global AudioManager Binding Layer
-class AudioManager {
+export class AudioManager {
   constructor() {
     this.init();
   }
 
   get playlist() {
-    return window.AudioPlaylist.getPlaylist();
+    return getPlaylist();
   }
 
   get currentIndex() {
-    return window.AudioPlayer.getCurrentIndex();
+    return getCurrentIndex();
   }
 
   get isPlaying() {
-    return window.AudioPlayer.getIsPlaying();
+    return getIsPlaying();
   }
 
   get audioCtx() {
-    return window.AudioSFX.getAudioContext();
+    return getAudioContext();
   }
 
   getAudioContext() {
-    return window.AudioSFX.getAudioContext();
+    return getAudioContext();
   }
 
   init() {
@@ -37,7 +41,7 @@ class AudioManager {
 
       audioInput.addEventListener('change', async (e) => {
         const ctx = this.getAudioContext();
-        await window.AudioPlaylist.handleFilesToRAM(e.target.files, ctx);
+        await handleFilesToRAM(e.target.files, ctx);
         audioInput.value = '';
       });
     }
@@ -58,42 +62,42 @@ class AudioManager {
 
   async handleFilesToRAM(files) {
     const ctx = this.getAudioContext();
-    await window.AudioPlaylist.handleFilesToRAM(files, ctx);
+    await handleFilesToRAM(files, ctx);
   }
 
   clearRAMPlaylist() {
-    window.AudioPlayer.resetState();
-    window.AudioPlaylist.clearRAMPlaylist();
+    resetState();
+    clearRAMPlaylist();
   }
 
   updateUI() {
-    window.AudioPlaylist.updateUI(this.currentIndex, this.isPlaying);
+    updateUI(this.currentIndex, this.isPlaying);
   }
 
   startPlaylist() {
-    window.AudioPlayer.startPlaylist();
+    startPlaylist();
   }
 
   stopCurrentTrack() {
-    window.AudioPlayer.stopCurrentTrack();
+    stopCurrentTrack();
   }
 
   playTrackFromRAM(index) {
-    window.AudioPlayer.playTrackFromRAM(index);
+    playTrackFromRAM(index);
   }
 
   playNext() {
-    window.AudioPlayer.playNext();
+    playNext();
   }
 
   playHit(...args) {
-    window.AudioSFX.playHit(...args);
+    playHit(...args);
   }
 
   playGoal() {
-    window.AudioSFX.playGoal();
+    playGoal();
   }
 }
 
 // Instantiate global AudioManager instance upon load
-window.audioManager = new AudioManager();
+export const audioManager = new AudioManager();

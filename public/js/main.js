@@ -1,3 +1,9 @@
+import { state, resetPositions } from './state.js';
+import { setupInput } from './input.js';
+import { updatePhysics } from './physics.js';
+import { render } from './render.js';
+import { audioManager } from './audio.js';
+
 const canvas = document.getElementById('hockeyCanvas');
 const ctx = canvas.getContext('2d');
 

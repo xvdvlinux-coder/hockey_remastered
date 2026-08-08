@@ -1,3 +1,6 @@
+import { LOGICAL_WIDTH, LOGICAL_HEIGHT, GOAL_WIDTH } from './config.js';
+import { state, puck, p1, p2 } from './state.js';
+
 function drawRink(ctx) {
   const goalLeft = (LOGICAL_WIDTH - GOAL_WIDTH) / 2;
 
@@ -79,7 +82,7 @@ function drawScores(ctx) {
   ctx.restore();
 }
 
-function render(ctx) {
+export function render(ctx) {
   ctx.save();
   ctx.scale(state.scale, state.scale);
 

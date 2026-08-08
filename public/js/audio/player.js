@@ -1,10 +1,15 @@
 // Audio Player & AudioBufferSourceNode Web Audio Engine
-window.AudioPlayer = (function () {
-  let currentIndex = 0;
-  let currentSource = null;
-  let isPlaying = false;
+import { getPlaylist, updateUI } from './playlist.js';
+import { getAudioContext } from './sfx.js';
 
-  function stopCurrentTrack() {
+let currentIndex = 0;
+let currentSource = null;
+let isPlaying = false;
+
+export function getIsPlaying() { return isPlaying; }
+export function getCurrentIndex() { return currentIndex; }
+
+export function stopCurrentTrack() {
     if (currentSource) {
       currentSource.onended = null;
       try {
@@ -16,13 +21,13 @@ window.AudioPlayer = (function () {
     }
   }
 
-  function playTrackFromRAM(index) {
-    const playlist = window.AudioPlaylist.getPlaylist();
+export function playTrackFromRAM(index) {
+    const playlist = getPlaylist();
     if (playlist.length === 0) return;
 
     stopCurrentTrack();
 
-    const ctx = window.AudioSFX.getAudioContext();
+    const ctx = getAudioContext();
     currentIndex = index % playlist.length;
     const track = playlist[currentIndex];
 
@@ -40,39 +45,28 @@ window.AudioPlayer = (function () {
     currentSource = source;
     source.start(0);
     isPlaying = true;
-    window.AudioPlaylist.updateUI(currentIndex, isPlaying);
+    updateUI(currentIndex, isPlaying);
   }
 
-  function startPlaylist() {
-    const playlist = window.AudioPlaylist.getPlaylist();
+export function startPlaylist() {
+    const playlist = getPlaylist();
     if (playlist.length === 0) return;
 
     if (!isPlaying) {
-      window.AudioSFX.getAudioContext();
+      getAudioContext();
       currentIndex = 0;
       playTrackFromRAM(currentIndex);
     }
   }
 
-  function playNext() {
-    const playlist = window.AudioPlaylist.getPlaylist();
+export function playNext() {
+    const playlist = getPlaylist();
     if (playlist.length === 0) return;
     playTrackFromRAM(currentIndex + 1);
   }
 
-  function resetState() {
+export function resetState() {
     stopCurrentTrack();
     currentIndex = 0;
     isPlaying = false;
   }
-
-  return {
-    startPlaylist,
-    playTrackFromRAM,
-    playNext,
-    stopCurrentTrack,
-    resetState,
-    getIsPlaying: () => isPlaying,
-    getCurrentIndex: () => currentIndex
-  };
-})();

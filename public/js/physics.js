@@ -1,3 +1,6 @@
+import { LOGICAL_WIDTH, LOGICAL_HEIGHT, GOAL_WIDTH, TARGET_SCORE } from './config.js';
+import { state, puck, p1, p2, resetPositions } from './state.js';
+
 function vibrate(ms) {
   if (navigator.vibrate) navigator.vibrate(ms);
 }
@@ -63,7 +66,7 @@ function scoreGoal(playerWhoScored, onGameOver) {
   }
 }
 
-function updatePhysics(onGameOver) {
+export function updatePhysics(onGameOver) {
   if (state.gameState !== 'PLAYING') return;
 
   updatePaddlePhysics(p1);
