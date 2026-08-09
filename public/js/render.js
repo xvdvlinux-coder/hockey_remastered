@@ -1,5 +1,5 @@
 import { LOGICAL_WIDTH, LOGICAL_HEIGHT, GOAL_WIDTH } from './config.js';
-import { state, puck, p1, p2 } from './state.js';
+import { state, puck, p1, p2, spawnManager } from './state.js';
 
 function drawRink(ctx) {
   const goalLeft = (LOGICAL_WIDTH - GOAL_WIDTH) / 2;
@@ -52,6 +52,29 @@ function drawPaddle(ctx, player) {
 
 function drawPuck(ctx, p) {
   ctx.save();
+
+  // Speed boost visual aura
+  if (p.boostTimer > 0) {
+    ctx.strokeStyle = 'rgba(0, 255, 128, 0.8)';
+    ctx.lineWidth = 3;
+    ctx.shadowColor = '#00ff80';
+    ctx.shadowBlur = 15;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.radius * 1.35, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  // Debuff visual aura
+  if (p.bounceTimer > 0) {
+    ctx.strokeStyle = 'rgba(255, 170, 0, 0.8)';
+    ctx.lineWidth = 2.5;
+    ctx.shadowColor = '#ffaa00';
+    ctx.shadowBlur = 12;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.radius * 1.2, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
   ctx.shadowColor = p.glow;
   ctx.shadowBlur = 12;
 
@@ -90,6 +113,7 @@ export function render(ctx) {
   ctx.fillRect(0, 0, LOGICAL_WIDTH, LOGICAL_HEIGHT);
 
   drawRink(ctx);
+  spawnManager.render(ctx);
   drawPaddle(ctx, p1);
   drawPaddle(ctx, p2);
   drawPuck(ctx, puck);

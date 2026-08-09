@@ -1,4 +1,4 @@
-import { state, resetPositions } from './state.js';
+import { state, resetPositions, spawnManager } from './state.js';
 import { setupInput } from './input.js';
 import { updatePhysics } from './physics.js';
 import { render } from './render.js';
@@ -21,6 +21,7 @@ setupInput(canvas);
 function startGame() {
   state.scoreP1 = 0;
   state.scoreP2 = 0;
+  spawnManager.reset(true);
   resetPositions(1);
   state.gameState = 'PLAYING';
   startOverlay.classList.add('hidden');

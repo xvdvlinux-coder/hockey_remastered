@@ -1,4 +1,5 @@
 import { LOGICAL_WIDTH, LOGICAL_HEIGHT } from './config.js';
+import { SpawnManager } from './lib/spawns/index.js';
 
 export const state = {
   gameState: 'START', // 'START', 'PLAYING', 'GAMEOVER'
@@ -9,13 +10,18 @@ export const state = {
 };
 
 export const puck = {
+  id: 1,
   x: LOGICAL_WIDTH / 2,
   y: LOGICAL_HEIGHT / 2,
   vx: 0,
   vy: 0,
   radius: 15,
   color: '#ffffff',
-  glow: '#ffffff'
+  glow: '#ffffff',
+  bounceModifier: 1,
+  bounceTimer: 0,
+  speedMultiplier: 1,
+  boostTimer: 0
 };
 
 export const p1 = {
@@ -46,11 +52,20 @@ export const p2 = {
   maxY: LOGICAL_HEIGHT / 2 - 28
 };
 
+// Modular Spawner Instance
+export const spawnManager = new SpawnManager({
+  bounds: { width: LOGICAL_WIDTH, height: LOGICAL_HEIGHT }
+});
+
 export function resetPositions(servingPlayer) {
   puck.x = LOGICAL_WIDTH / 2;
   puck.y = LOGICAL_HEIGHT / 2 + (servingPlayer === 1 ? 80 : -80);
   puck.vx = 0;
   puck.vy = 0;
+  puck.bounceModifier = 1;
+  puck.bounceTimer = 0;
+  puck.speedMultiplier = 1;
+  puck.boostTimer = 0;
 
   p1.targetX = LOGICAL_WIDTH / 2;
   p1.targetY = LOGICAL_HEIGHT - 100;
